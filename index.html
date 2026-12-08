@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gado-Gado Malaysia v3.4</title>
+    <title>Gado-Gado Malaysia v3.6</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
@@ -375,7 +375,7 @@
     <div id="loading-overlay" class="fixed inset-0 bg-black z-[250] flex flex-col items-center justify-center transition-opacity duration-500">
         <div class="loader-spinner mb-5"></div>
         <p class="text-yellow-400 text-2xl font-bold tracking-widest animate-pulse uppercase">Menyambung...</p>
-        <p class="text-gray-400 text-sm mt-2 tracking-wide">Memuatkan data Gado-Gado (v3.4)</p>
+        <p class="text-gray-400 text-sm mt-2 tracking-wide">Memuatkan data Gado-Gado (v3.6)</p>
     </div>
 
     <!-- Intro / Skrin Masuk Overlay -->
@@ -477,8 +477,8 @@
                 <button type="button" onclick="toggleBGM()" id="bgm-btn" class="px-3 py-2 md:px-4 md:py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full text-xs sm:text-sm md:text-base shadow-[0_0_8px_rgba(37,99,235,0.55)] transition transform hover:scale-105 whitespace-nowrap" title="Hidupkan / Matikan Lagu Latar (BGM)">
                     🔊 <span class="hidden sm:inline">BGM (ON)</span>
                 </button>
-                <button type="button" onclick="openHostView()" class="text-indigo-200 hover:text-white text-xs sm:text-sm md:text-base font-semibold bg-indigo-800 hover:bg-indigo-700 border border-indigo-400 px-3 py-2 md:px-3.5 rounded-full shadow-[0_0_6px_rgba(99,102,241,0.45)] transition transform hover:scale-105 flex items-center gap-1 whitespace-nowrap" title="Buka Skrin Kawalan Hos">
-                    📱 <span class="hidden lg:inline">Hos</span>
+                <button type="button" onclick="openHostView()" class="text-indigo-100 hover:text-white text-xs sm:text-sm md:text-base font-bold bg-indigo-700 hover:bg-indigo-600 border border-indigo-400 px-3 py-2 md:px-4 rounded-full shadow-[0_0_10px_rgba(99,102,241,0.55)] transition transform hover:scale-105 flex items-center gap-1.5 whitespace-nowrap" title="Pintasan Terus ke Skrin Kawalan Hos (Tanpa Hentikan Masa)">
+                    📱 <span class="hidden sm:inline">Skrin Hos</span>
                 </button>
                 <button type="button" onclick="openSettings()" class="text-yellow-400 hover:text-yellow-300 text-xs sm:text-sm md:text-base font-semibold bg-gray-800 hover:bg-gray-700 border border-yellow-600 px-3 py-2 md:px-3.5 rounded-full shadow-[0_0_6px_rgba(255,180,0,0.45)] transition transform hover:scale-105 flex items-center gap-1 whitespace-nowrap" title="Tetapan Permainan">
                     ⚙️ <span class="hidden lg:inline">Tetapan</span>
@@ -523,13 +523,13 @@
                 <div class="flex flex-wrap justify-between items-center gap-3 mb-5 border-b border-gray-600 pb-4">
                     <div class="flex items-baseline space-x-3">
                         <h2 class="text-2xl md:text-3xl font-bold text-yellow-400">⚙️ Tetapan Permainan</h2>
-                        <span class="text-xs md:text-sm font-semibold text-gray-300 bg-gray-700 px-2.5 py-0.5 rounded-full">v3.4</span>
+                        <span class="text-xs md:text-sm font-semibold text-gray-300 bg-gray-700 px-2.5 py-0.5 rounded-full">v3.6</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="openHostView()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-sm md:text-base shadow-[0_0_10px_rgba(99,102,241,0.55)] transition flex items-center gap-2">
+                        <button type="button" onclick="openHostView()" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-xs md:text-sm shadow-[0_0_10px_rgba(99,102,241,0.5)] transition flex items-center gap-1.5">
                             <span>📱</span> <span>Skrin Kawalan Hos</span>
                         </button>
-                        <button type="button" onclick="closeSettings()" class="text-gray-400 hover:text-white text-3xl leading-none px-2">&times;</button>
+                        <button type="button" onclick="closeSettings()" class="text-gray-400 hover:text-white text-3xl leading-none px-2" title="Tutup Tetapan">&times;</button>
                     </div>
                 </div>
 
@@ -540,7 +540,7 @@
                         <li>Tekan nombor <strong>1 - 8</strong> pada papan kekunci untuk membuka kad jawapan secara pantas.</li>
                         <li>Tekan huruf <strong>'X'</strong> untuk efek <strong>STRIKE (Salah)</strong>.</li>
                         <li>Klik kotak nama kumpulan pada papan markah untuk menukar giliran secara manual.</li>
-                        <li>Gunakan <strong>📱 Skrin Kawalan Hos</strong> untuk kawalan sentuhan masa nyata dari telefon/tablet.</li>
+                        <li>Gunakan <strong>📱 Skrin Kawalan Hos</strong> untuk kawalan sentuhan masa nyata dari telefon/tablet tanpa menghentikan pemasa.</li>
                         <li><em>Nota Audio Jarak Jauh:</em> Jika permainan dimulakan dari telefon (Hos), klik sekali pada skrin papan utama atau butang <strong>🔊 BGM</strong> jika pelayar menyekat bunyi automatik.</li>
                     </ul>
                 </div>
@@ -669,14 +669,19 @@
                         <h2 class="text-base md:text-xl font-bold text-yellow-400 leading-tight uppercase tracking-wide">Skrin Kawalan Hos</h2>
                         <span id="host-game-status-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gray-700 text-gray-200 border border-gray-500 uppercase tracking-wider">⚪ Belum Mula</span>
                     </div>
-                    <div class="flex items-center gap-2 text-xs mt-0.5">
+                    <div class="flex items-center gap-2 text-xs mt-0.5 flex-wrap">
                         <span id="host-sync-status" class="text-emerald-400 font-semibold">🟢 Sedia (Masa Nyata)</span>
                         <span class="text-gray-500">•</span>
                         <span id="host-round-badge" class="text-blue-300 font-bold uppercase">Pusingan 1 / 5</span>
+                        <span class="text-gray-500">•</span>
+                        <span id="host-timer-badge" class="text-yellow-300 font-bold uppercase">⏱️ 30s</span>
                     </div>
                 </div>
             </div>
             <div class="flex items-center gap-2">
+                <button type="button" id="host-local-mute-btn" onclick="toggleHostLocalAudio()" class="px-3 py-1.5 bg-amber-900 bg-opacity-80 hover:bg-amber-800 text-amber-200 border border-amber-500 rounded-lg text-xs md:text-sm font-bold transition active:scale-95 flex items-center gap-1" title="Bisukan bunyi di peranti Hos sahaja supaya tidak bergema dengan skrin utama">
+                    <span>🔇</span> <span class="hidden sm:inline">Peranti Ini: Bisu</span>
+                </button>
                 <button type="button" onclick="returnToSettingsFromHost()" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-yellow-400 border border-yellow-500 rounded-lg text-xs md:text-sm font-bold transition active:scale-95 flex items-center gap-1">
                     <span>⚙️</span> <span>Tetapan</span>
                 </button>
@@ -881,7 +886,7 @@
         };
     </script>
 
-    <!-- Logik Utama Aplikasi Gado-Gado v3.4 -->
+    <!-- Logik Utama Aplikasi Gado-Gado v3.5.1 -->
     <script>
         const FIXED_POINTS = [50, 40, 30, 20, 15, 10, 5, 2];
         const DEVICE_ID = 'dev_' + Math.random().toString(36).slice(2, 10);
@@ -987,6 +992,7 @@
         let isGameOver = false;
         let isSettingsOpen = false;
         let isHostViewOpen = false;
+        let isHostLocalMuted = true; // Lalai: Bisu di peranti Hos supaya bunyi tidak bergema dengan skrin utama
         let isCountingDown = false;
 
         let countdownInterval = null;
@@ -1058,7 +1064,7 @@
             currentConfirmCallback = null;
         }
 
-        // --- Enjin Audio & Penyelesaian Autoplay Pelayar ---
+        // --- Kesan Bunyi Tone.js & Kawalan Audio Anti-Gema ---
         const dingSynth = new Tone.PolySynth(Tone.Synth, {
             oscillator: { type: "triangle" },
             envelope: { attack: 0.01, decay: 0.1, sustain: 0.3, release: 1 }
@@ -1069,9 +1075,45 @@
             oscillator: { type: "sawtooth" },
             envelope: { attack: 0.01, decay: 0.2, sustain: 0.5, release: 0.5 }
         }).toDestination();
-        buzzerSynth.volume.value = 1;
+        buzzerSynth.volume.value = 2;
+
+        function shouldPlayLocalAudio() {
+            // Jika sedang berada di Skrin Kawalan Hos dan mod bisu peranti aktif, jangan mainkan bunyi di peranti ini
+            return !(isHostViewOpen && isHostLocalMuted);
+        }
+
+        function updateHostLocalMuteUI() {
+            const btn = document.getElementById('host-local-mute-btn');
+            if (!btn) return;
+            if (isHostLocalMuted) {
+                btn.innerHTML = '<span>🔇</span> <span class="hidden sm:inline">Peranti Ini: Bisu</span>';
+                btn.className = "px-3 py-1.5 bg-amber-900 bg-opacity-80 hover:bg-amber-800 text-amber-200 border border-amber-500 rounded-lg text-xs md:text-sm font-bold transition active:scale-95 flex items-center gap-1";
+            } else {
+                btn.innerHTML = '<span>🔊</span> <span class="hidden sm:inline">Peranti Ini: Bunyi</span>';
+                btn.className = "px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 text-emerald-100 border border-emerald-400 rounded-lg text-xs md:text-sm font-bold transition active:scale-95 flex items-center gap-1";
+            }
+        }
+
+        function toggleHostLocalAudio() {
+            isHostLocalMuted = !isHostLocalMuted;
+            updateHostLocalMuteUI();
+            const bgmAudio = document.getElementById('bgm-audio');
+            const victoryAudio = document.getElementById('victory-audio');
+
+            if (isHostLocalMuted) {
+                if (bgmAudio && !bgmAudio.paused) bgmAudio.pause();
+                if (victoryAudio && !victoryAudio.paused) victoryAudio.pause();
+                showToast("Bunyi di peranti Hos dibisukan (hanya skrin utama berbunyi).");
+            } else {
+                if (isBgmPlaying && isGameActive && !isGamePaused && !isGameOver && getActiveBgmSource() !== '') {
+                    playBgmSafe();
+                }
+                showToast("Bunyi di peranti Hos diaktifkan.");
+            }
+        }
 
         function playDingSound() {
+            if (!shouldPlayLocalAudio()) return;
             try {
                 if (Tone.context.state !== 'running') Tone.start().catch(() => {});
                 dingSynth.triggerAttackRelease(["C5", "E5", "G5"], "8n");
@@ -1079,6 +1121,7 @@
         }
 
         function playBuzzerSound() {
+            if (!shouldPlayLocalAudio()) return;
             try {
                 if (Tone.context.state !== 'running') Tone.start().catch(() => {});
                 buzzerSynth.triggerAttackRelease(["C2", "C#2", "D2"], "4n");
@@ -1104,7 +1147,6 @@
         }
 
         function showAudioUnlockBanner() {
-            // Hanya paparkan pada skrin papan utama jika permainan sedang aktif & BGM ON
             if (isHostViewOpen || !isGameActive || !isBgmPlaying || isGamePaused || isGameOver) return;
             const banner = document.getElementById('audio-unlock-banner');
             if (banner) banner.classList.remove('hidden');
@@ -1113,6 +1155,11 @@
         async function playBgmSafe() {
             const bgmAudio = document.getElementById('bgm-audio');
             const src = getActiveBgmSource();
+            if (!shouldPlayLocalAudio()) {
+                if (bgmAudio && !bgmAudio.paused) bgmAudio.pause();
+                hideAudioUnlockBanner();
+                return false;
+            }
             if (!bgmAudio || !src) return false;
             if (!isBgmPlaying || !isGameActive || isGamePaused || isSettingsOpen || isGameOver) return false;
 
@@ -1130,7 +1177,6 @@
                 hideAudioUnlockBanner();
                 return true;
             } catch (err) {
-                // Pelayar menyekat autoplay sebelum klik pada skrin papan utama
                 showAudioUnlockBanner();
                 return false;
             }
@@ -1146,7 +1192,6 @@
             }
         }
 
-        // Buka kunci audio secara automatik pada klik pertama di papan utama jika sebelum ini disekat
         document.addEventListener('pointerdown', () => {
             const banner = document.getElementById('audio-unlock-banner');
             if (banner && !banner.classList.contains('hidden')) {
@@ -1210,7 +1255,95 @@
             }
         }
 
-        // --- Permainan Utama ---
+        // --- Kemas Kini Paparan UI Utama ---
+        function updateScores() {
+            document.getElementById('team1-score').innerText = team1Score;
+            document.getElementById('team2-score').innerText = team2Score;
+        }
+
+        function updatePotDisplay() {
+            document.getElementById('round-pot').innerText = pot;
+        }
+
+        function updateActiveTeamUI() {
+            const t1 = document.getElementById('team1-container');
+            const t2 = document.getElementById('team2-container');
+            if (!t1 || !t2) return;
+            t1.classList.toggle('active-team', activeTeam === 1);
+            t2.classList.toggle('active-team', activeTeam === 2);
+        }
+
+        function updateStrikeUI() {
+            const t1Strikes = document.getElementById('team1-strikes');
+            const t2Strikes = document.getElementById('team2-strikes');
+            if (!t1Strikes || !t2Strikes) return;
+            const strikeText = Array(currentStrikes).fill('X').join(' ');
+            t1Strikes.innerText = activeTeam === 1 ? strikeText : '';
+            t2Strikes.innerText = activeTeam === 2 ? strikeText : '';
+        }
+
+        function updateMainStatusBadge() {
+            const badge = document.getElementById('main-game-status-badge');
+            if (!badge) return;
+            if (isGameOver) {
+                badge.innerText = "🔴 Tamat";
+                badge.className = "text-[10px] md:text-xs font-bold px-2 py-0.5 rounded-full bg-red-900 text-red-200 border border-red-500 uppercase tracking-wider";
+            } else if (!isGameActive) {
+                badge.innerText = "⚪ Sedia";
+                badge.className = "text-[10px] md:text-xs font-bold px-2 py-0.5 rounded-full bg-gray-700 text-gray-200 border border-gray-500 uppercase tracking-wider";
+            } else if (isGamePaused) {
+                badge.innerText = "🟡 Henti";
+                badge.className = "text-[10px] md:text-xs font-bold px-2 py-0.5 rounded-full bg-amber-900 text-amber-200 border border-amber-400 uppercase tracking-wider animate-pulse";
+            } else {
+                badge.innerText = "🟢 Berlangsung";
+                badge.className = "text-[10px] md:text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-900 text-emerald-200 border border-emerald-400 uppercase tracking-wider";
+            }
+        }
+
+        function updatePauseUI() {
+            const btn = document.getElementById('btn-pause-resume');
+            if (!btn) return;
+            if (isGamePaused) {
+                btn.innerHTML = '▶️ <span class="hidden sm:inline">Sambung</span>';
+                btn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+                btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+            } else {
+                btn.innerHTML = '⏸️ <span class="hidden sm:inline">Henti</span>';
+                btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                btn.classList.add('bg-amber-600', 'hover:bg-amber-700');
+            }
+        }
+
+        function updateBgmUI() {
+            const mainBtn = document.getElementById('bgm-btn');
+            const hostBtn = document.getElementById('host-bgm-btn');
+
+            if (mainBtn) {
+                if (isBgmPlaying) {
+                    mainBtn.innerHTML = '🔊 <span class="hidden sm:inline">BGM (ON)</span>';
+                    mainBtn.classList.remove('bg-gray-600', 'hover:bg-gray-700');
+                    mainBtn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                } else {
+                    mainBtn.innerHTML = '🔇 <span class="hidden sm:inline">BGM (OFF)</span>';
+                    mainBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                    mainBtn.classList.add('bg-gray-600', 'hover:bg-gray-700');
+                }
+            }
+
+            if (hostBtn) {
+                if (isBgmPlaying) {
+                    hostBtn.innerHTML = '<span>🔊</span> <span>BGM (ON)</span>';
+                    hostBtn.classList.remove('bg-gray-600', 'hover:bg-gray-500');
+                    hostBtn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                } else {
+                    hostBtn.innerHTML = '<span>🔇</span> <span>BGM (OFF)</span>';
+                    hostBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                    hostBtn.classList.add('bg-gray-600', 'hover:bg-gray-500');
+                }
+            }
+        }
+
+        // --- Kawalan Aliran Permainan Utama ---
         function initGame() {
             isGameOver = false;
             currentRound = 0;
@@ -1226,6 +1359,135 @@
             updateBgmUI();
             updateMainStatusBadge();
             loadRound(currentRound, false);
+        }
+
+        async function startAudio(fromRemote = false) {
+            if (isGameOver) {
+                initGame();
+            }
+            isGameActive = true;
+            isGamePaused = false;
+            isGameOver = false;
+            isBgmPlaying = true;
+
+            document.getElementById('audio-overlay').classList.add('hidden');
+            document.getElementById('winner-overlay').classList.add('hidden');
+            document.getElementById('winner-overlay').classList.remove('flex');
+            stopFireworks();
+
+            updatePauseUI();
+            updateBgmUI();
+            updateMainStatusBadge();
+            startQuestionTimer();
+
+            if (getActiveBgmSource() !== '') {
+                await playBgmSafe();
+            } else {
+                try { await Tone.start(); isAudioStarted = true; } catch (e) {}
+            }
+
+            if (!fromRemote) broadcastLiveState();
+            else if (isHostViewOpen) renderHostView();
+        }
+
+        function togglePauseGame(fromRemote = false) {
+            if (!isGameActive || isGameOver) return;
+            isGamePaused = !isGamePaused;
+
+            const bgmAudio = document.getElementById('bgm-audio');
+            if (isGamePaused) {
+                if (bgmAudio && !bgmAudio.paused) bgmAudio.pause();
+                hideAudioUnlockBanner();
+            } else if (isBgmPlaying && !isSettingsOpen && getActiveBgmSource() !== '') {
+                playBgmSafe();
+            }
+
+            updatePauseUI();
+            updateMainStatusBadge();
+            updateQTimerUI();
+
+            if (!fromRemote) broadcastLiveState();
+            else if (isHostViewOpen) renderHostView();
+        }
+
+        function toggleBGM(fromRemote = false) {
+            isBgmPlaying = !isBgmPlaying;
+            const bgmAudio = document.getElementById('bgm-audio');
+
+            if (isBgmPlaying) {
+                if (getActiveBgmSource() !== '') {
+                    if (isGameActive && !isGamePaused && !isSettingsOpen && !isGameOver) {
+                        playBgmSafe();
+                    }
+                } else if (!fromRemote) {
+                    showToast("Tiada URL/fail lagu BGM ditetapkan di Tetapan.", true);
+                }
+            } else {
+                if (bgmAudio) bgmAudio.pause();
+                hideAudioUnlockBanner();
+            }
+
+            updateBgmUI();
+            if (!fromRemote) broadcastLiveState();
+            else if (isHostViewOpen) renderHostView();
+        }
+
+        function setTurn(teamNum, fromRemote = false) {
+            if (isGameOver) return;
+            activeTeam = teamNum;
+            currentStrikes = 0;
+            updateActiveTeamUI();
+            updateStrikeUI();
+            if (isGameActive && !isGamePaused) {
+                startQuestionTimer();
+            }
+            if (!fromRemote) broadcastLiveState();
+            else if (isHostViewOpen) renderHostView();
+        }
+
+        function confirmExitToIntro() {
+            showConfirm("Adakah anda pasti mahu keluar dan kembali ke skrin utama?", () => {
+                returnToIntro(false);
+            });
+        }
+
+        function returnToIntro(fromRemote = false) {
+            isGameActive = false;
+            isGamePaused = false;
+            isGameOver = false;
+            hideAudioUnlockBanner();
+
+            document.getElementById('audio-overlay').classList.remove('hidden');
+            document.getElementById('winner-overlay').classList.add('hidden');
+            document.getElementById('winner-overlay').classList.remove('flex');
+
+            const bgmAudio = document.getElementById('bgm-audio');
+            if (bgmAudio) {
+                bgmAudio.pause();
+                bgmAudio.currentTime = 0;
+            }
+            const victoryAudio = document.getElementById('victory-audio');
+            if (victoryAudio) {
+                victoryAudio.pause();
+                victoryAudio.currentTime = 0;
+            }
+            stopFireworks();
+
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+            if (questionTimerInterval) {
+                clearInterval(questionTimerInterval);
+                questionTimerInterval = null;
+            }
+            isCountingDown = false;
+            const nextBtn = document.getElementById('btn-next-round');
+            if (nextBtn) nextBtn.classList.remove('timeout-btn');
+
+            initGame();
+            if (!fromRemote) broadcastLiveState();
+            else if (isHostViewOpen) renderHostView();
         }
 
         function loadRound(roundIndex, autoStartTimer = true) {
@@ -1268,6 +1530,7 @@
             if (autoStartTimer && isGameActive && !isGameOver) {
                 startQuestionTimer();
             }
+            if (isHostViewOpen) renderHostView();
         }
 
         function renderBoard(roundData) {
@@ -1306,6 +1569,175 @@
             }
         }
 
+        function revealAnswer(index, fromRemote = false) {
+            if (isGameOver) return;
+            const roundData = gameData[currentRound];
+            if (!roundData || !roundData.answers || !roundData.answers[index]) return;
+            if (revealedAnswers[index]) return;
+
+            if (!isGameActive) {
+                startAudio(fromRemote);
+            }
+
+            const card = document.getElementById(`card-${index}`);
+            if (card) {
+                card.classList.add('revealed');
+                card.classList.add(activeTeam === 1 ? 'team1-ans' : 'team2-ans');
+            }
+
+            revealedAnswers[index] = true;
+            const points = Number(roundData.answers[index].points) || 0;
+            pot += points;
+            updatePotDisplay();
+
+            if (activeTeam === 1) team1Score += points;
+            else team2Score += points;
+            updateScores();
+
+            playDingSound();
+            startQuestionTimer();
+            checkWinner();
+
+            if (!fromRemote) broadcastLiveState();
+            else if (isHostViewOpen) renderHostView();
+        }
+
+        function checkWinner() {
+            const answers = gameData[currentRound]?.answers || [];
+            const validIndices = answers
+                .map((a, idx) => (a && a.text.trim() !== "" ? idx : -1))
+                .filter(idx => idx !== -1);
+            const allRevealed = validIndices.length > 0 && validIndices.every(idx => revealedAnswers[idx] === true);
+
+            if (allRevealed && !isCountingDown) {
+                if (questionTimerInterval) clearInterval(questionTimerInterval);
+                startNextRoundTimer(6);
+            }
+        }
+
+        function showStrike(fromRemote = false) {
+            if (isGameOver) return;
+            if (!isGameActive) {
+                startAudio(fromRemote);
+            }
+
+            currentStrikes++;
+            if (currentStrikes > 3) currentStrikes = 3;
+            updateStrikeUI();
+
+            const overlay = document.getElementById('strike-overlay');
+            const container = document.getElementById('strike-container');
+            if (container && overlay) {
+                container.innerHTML = '';
+                for (let i = 0; i < currentStrikes; i++) {
+                    container.innerHTML += '<div class="strike-x">X</div>';
+                }
+                overlay.classList.add('show');
+            }
+            playBuzzerSound();
+
+            if (!fromRemote) broadcastLiveState();
+            else if (isHostViewOpen) renderHostView();
+
+            setTimeout(() => {
+                if (overlay) overlay.classList.remove('show');
+                if (currentStrikes >= 3) {
+                    activeTeam = activeTeam === 1 ? 2 : 1;
+                    currentStrikes = 0;
+                    updateActiveTeamUI();
+                    updateStrikeUI();
+                    if (!fromRemote) broadcastLiveState();
+                    else if (isHostViewOpen) renderHostView();
+                }
+                if (isGameActive && !isGamePaused && !isGameOver) {
+                    startQuestionTimer();
+                }
+            }, 1400);
+        }
+
+        function startNextRoundTimer(duration) {
+            const nextBtn = document.getElementById('btn-next-round');
+            if (countdownInterval) clearInterval(countdownInterval);
+            isCountingDown = true;
+            let timer = duration;
+
+            if (nextBtn) {
+                nextBtn.style.setProperty('--timer-dur', duration + 's');
+                nextBtn.classList.add('timeout-btn');
+            }
+
+            const isLastRound = currentRound >= totalRounds - 1;
+            const actionText = isLastRound ? "Tamat" : "Beralih";
+            if (nextBtn) {
+                nextBtn.innerHTML = `<span class="relative z-10">${actionText} ${timer}s ⏳</span>`;
+            }
+
+            countdownInterval = setInterval(() => {
+                if (isGamePaused || isSettingsOpen) return;
+                timer--;
+                if (timer > 0) {
+                    if (nextBtn) {
+                        nextBtn.innerHTML = `<span class="relative z-10">${actionText} ${timer}s ⏳</span>`;
+                    }
+                } else {
+                    clearInterval(countdownInterval);
+                    isCountingDown = false;
+                    if (nextBtn) nextBtn.classList.remove('timeout-btn');
+                    executeNextRound(false);
+                }
+            }, 1000);
+        }
+
+        function nextRound(fromRemote = false) {
+            if (isGameOver) return;
+            const nextBtn = document.getElementById('btn-next-round');
+
+            if (isCountingDown) {
+                clearInterval(countdownInterval);
+                isCountingDown = false;
+                if (nextBtn) nextBtn.classList.remove('timeout-btn');
+                executeNextRound(fromRemote);
+                return;
+            }
+
+            if (questionTimerInterval) clearInterval(questionTimerInterval);
+
+            const answers = gameData[currentRound]?.answers || [];
+            let hasUnrevealed = false;
+            for (let i = 0; i < answers.length; i++) {
+                if (answers[i] && answers[i].text.trim() !== "" && !revealedAnswers[i]) {
+                    hasUnrevealed = true;
+                }
+            }
+
+            if (hasUnrevealed && !missedRevealed) {
+                for (let i = 0; i < answers.length; i++) {
+                    if (!revealedAnswers[i]) {
+                        const card = document.getElementById(`card-${i}`);
+                        if (card) card.classList.add('revealed', 'missed');
+                    }
+                }
+                missedRevealed = true;
+                startNextRoundTimer(5);
+                if (!fromRemote) broadcastLiveState();
+                else if (isHostViewOpen) renderHostView();
+                return;
+            }
+
+            executeNextRound(fromRemote);
+        }
+
+        function executeNextRound(fromRemote = false) {
+            if (currentRound >= totalRounds - 1) {
+                showWinnerPopup(fromRemote);
+                return;
+            }
+            currentRound++;
+            loadRound(currentRound, true);
+            if (!fromRemote) broadcastLiveState();
+            else if (isHostViewOpen) renderHostView();
+        }
+
         // --- Pemasa Soalan (30s) ---
         function startQuestionTimer() {
             if (!isGameActive || isGameOver) return;
@@ -1329,6 +1761,7 @@
         function updateQTimerUI() {
             const bar = document.getElementById('q-timer-bar');
             const text = document.getElementById('q-timer-text');
+            const hostTimer = document.getElementById('host-timer-badge');
             if (!bar || !text) return;
 
             bar.style.width = ((questionTimeLeft / QUESTION_TIME_LIMIT) * 100) + '%';
@@ -1337,6 +1770,10 @@
                 text.innerText = `⏸️ PERMAINAN DIHENTIKAN (MASA: ${questionTimeLeft}s)`;
                 text.classList.add('text-yellow-400');
                 text.classList.remove('text-gray-300', 'text-red-400');
+                if (hostTimer) {
+                    hostTimer.innerText = `⏸️ ${questionTimeLeft}s`;
+                    hostTimer.className = "text-amber-300 font-bold uppercase";
+                }
                 return;
             }
             text.innerText = `MASA: ${questionTimeLeft}s`;
@@ -1345,365 +1782,17 @@
                 bar.classList.add('blink');
                 text.classList.add('text-red-400');
                 text.classList.remove('text-gray-300');
+                if (hostTimer) {
+                    hostTimer.innerText = `⏱️ ${questionTimeLeft}s`;
+                    hostTimer.className = "text-red-400 font-bold uppercase animate-pulse";
+                }
             } else {
                 bar.classList.remove('blink');
                 text.classList.remove('text-red-400');
                 text.classList.add('text-gray-300');
-            }
-        }
-
-        // --- Tindakan Permainan ---
-        async function startAudio(fromRemote = false) {
-            isGameActive = true;
-            isGamePaused = false;
-            isGameOver = false;
-
-            document.getElementById('audio-overlay').classList.add('hidden');
-            updatePauseUI();
-            updateBgmUI();
-            updateMainStatusBadge();
-
-            // Mainkan BGM pada skrin utama (atau paparkan banner klik jika pelayar menyekat autoplay)
-            if (isBgmPlaying && getActiveBgmSource() !== '') {
-                await playBgmSafe();
-            } else {
-                try { await Tone.start(); isAudioStarted = true; } catch (e) {}
-            }
-
-            startQuestionTimer();
-
-            if (!fromRemote) broadcastLiveState();
-            else if (isHostViewOpen) renderHostView();
-        }
-
-        function revealAnswer(index, fromRemote = false) {
-            if (isGameOver || !isGameActive) return;
-            const round = gameData[currentRound];
-            if (!round || !round.answers || !round.answers[index]) return;
-            if (revealedAnswers[index]) return;
-
-            const card = document.getElementById(`card-${index}`);
-            if (card) {
-                card.classList.add('revealed');
-                card.classList.add(activeTeam === 1 ? 'team1-ans' : 'team2-ans');
-            }
-
-            revealedAnswers[index] = true;
-            const points = round.answers[index].points || FIXED_POINTS[index] || 10;
-            pot += points;
-            if (activeTeam === 1) team1Score += points;
-            else team2Score += points;
-
-            updatePotDisplay();
-            updateScores();
-            playDingSound();
-            startQuestionTimer();
-            checkRoundComplete();
-
-            if (!fromRemote) broadcastLiveState();
-            else if (isHostViewOpen) renderHostView();
-        }
-
-        function checkRoundComplete() {
-            const answers = (gameData[currentRound]?.answers || []).filter(a => a && a.text.trim() !== "");
-            const allRevealed = answers.length > 0 && answers.every((_, idx) => revealedAnswers[idx] === true);
-            if (allRevealed && !isCountingDown) {
-                if (questionTimerInterval) clearInterval(questionTimerInterval);
-                startNextRoundTimer(6);
-            }
-        }
-
-        function showStrike(fromRemote = false) {
-            if (isGameOver || !isGameActive) return;
-            currentStrikes = Math.min(3, currentStrikes + 1);
-            updateStrikeUI();
-
-            const overlay = document.getElementById('strike-overlay');
-            const container = document.getElementById('strike-container');
-            container.innerHTML = '';
-            for (let i = 0; i < currentStrikes; i++) {
-                container.innerHTML += '<div class="strike-x">X</div>';
-            }
-
-            overlay.classList.add('show');
-            playBuzzerSound();
-
-            if (!fromRemote) broadcastLiveState();
-            else if (isHostViewOpen) renderHostView();
-
-            setTimeout(() => {
-                overlay.classList.remove('show');
-                if (currentStrikes >= 3) {
-                    activeTeam = activeTeam === 1 ? 2 : 1;
-                    currentStrikes = 0;
-                    updateActiveTeamUI();
-                    updateStrikeUI();
-                    if (!fromRemote) broadcastLiveState();
-                    else if (isHostViewOpen) renderHostView();
-                }
-                startQuestionTimer();
-            }, 1400);
-        }
-
-        function setTurn(teamNum, fromRemote = false) {
-            if (isGameOver) return;
-            activeTeam = teamNum;
-            currentStrikes = 0;
-            updateActiveTeamUI();
-            updateStrikeUI();
-            if (isGameActive) startQuestionTimer();
-            if (!fromRemote) broadcastLiveState();
-            else if (isHostViewOpen) renderHostView();
-        }
-
-        function startNextRoundTimer(duration) {
-            const nextBtn = document.getElementById('btn-next-round');
-            isCountingDown = true;
-            let timer = duration;
-
-            if (nextBtn) {
-                nextBtn.style.setProperty('--timer-dur', duration + 's');
-                nextBtn.classList.add('timeout-btn');
-                const actionText = currentRound >= totalRounds - 1 ? "Tamat" : "Beralih";
-                nextBtn.innerHTML = `<span class="relative z-10">${actionText} (${timer}s)</span>`;
-            }
-
-            if (countdownInterval) clearInterval(countdownInterval);
-            countdownInterval = setInterval(() => {
-                if (isGamePaused || isSettingsOpen) return;
-                timer--;
-                if (timer > 0) {
-                    if (nextBtn) {
-                        const actionText = currentRound >= totalRounds - 1 ? "Tamat" : "Beralih";
-                        nextBtn.innerHTML = `<span class="relative z-10">${actionText} (${timer}s)</span>`;
-                    }
-                } else {
-                    clearInterval(countdownInterval);
-                    isCountingDown = false;
-                    if (nextBtn) nextBtn.classList.remove('timeout-btn');
-                    executeNextRound();
-                }
-            }, 1000);
-        }
-
-        function nextRound(fromRemote = false) {
-            if (isGameOver || !isGameActive) return;
-            const nextBtn = document.getElementById('btn-next-round');
-
-            if (isCountingDown) {
-                clearInterval(countdownInterval);
-                isCountingDown = false;
-                if (nextBtn) nextBtn.classList.remove('timeout-btn');
-                executeNextRound(fromRemote);
-                return;
-            }
-
-            if (questionTimerInterval) clearInterval(questionTimerInterval);
-
-            const answers = gameData[currentRound]?.answers || [];
-            let hasUnrevealed = false;
-            for (let i = 0; i < answers.length; i++) {
-                if (answers[i]?.text.trim() !== "" && !revealedAnswers[i]) {
-                    hasUnrevealed = true;
-                    break;
-                }
-            }
-
-            if (hasUnrevealed && !missedRevealed) {
-                for (let i = 0; i < answers.length; i++) {
-                    if (answers[i]?.text.trim() !== "" && !revealedAnswers[i]) {
-                        const card = document.getElementById(`card-${i}`);
-                        if (card) card.classList.add('revealed', 'missed');
-                    }
-                }
-                missedRevealed = true;
-                startNextRoundTimer(5);
-                if (!fromRemote) broadcastLiveState();
-                else if (isHostViewOpen) renderHostView();
-            } else {
-                executeNextRound(fromRemote);
-            }
-        }
-
-        function executeNextRound(fromRemote = false) {
-            if (currentRound >= totalRounds - 1) {
-                showWinnerPopup(fromRemote);
-                return;
-            }
-            currentRound++;
-            loadRound(currentRound, true);
-            if (!fromRemote) broadcastLiveState();
-            else if (isHostViewOpen) renderHostView();
-        }
-
-        function togglePauseGame(fromRemote = false) {
-            if (!isGameActive || isGameOver) {
-                if (!fromRemote) showToast("Permainan belum dimulakan.", true);
-                return;
-            }
-            isGamePaused = !isGamePaused;
-            const bgmAudio = document.getElementById('bgm-audio');
-            if (isGamePaused) {
-                if (bgmAudio && !bgmAudio.paused) bgmAudio.pause();
-                hideAudioUnlockBanner();
-            } else {
-                if (isBgmPlaying && !isSettingsOpen && getActiveBgmSource() !== '') {
-                    playBgmSafe();
-                }
-            }
-            updatePauseUI();
-            updateMainStatusBadge();
-            updateQTimerUI();
-            if (!fromRemote) {
-                showToast(isGamePaused ? "Permainan dihentikan sementara." : "Permainan disambung semula.");
-                broadcastLiveState();
-            } else if (isHostViewOpen) {
-                renderHostView();
-            }
-        }
-
-        async function toggleBGM(fromRemote = false) {
-            const bgmAudio = document.getElementById('bgm-audio');
-            isBgmPlaying = !isBgmPlaying;
-            if (isBgmPlaying) {
-                if (getActiveBgmSource() !== '') {
-                    if (isGameActive && !isGamePaused && !isSettingsOpen && !isGameOver) {
-                        await playBgmSafe();
-                    }
-                } else if (!fromRemote) {
-                    showToast("Tiada fail/URL BGM ditetapkan di Tetapan.", true);
-                }
-            } else {
-                bgmAudio.pause();
-                hideAudioUnlockBanner();
-            }
-            updateBgmUI();
-            if (!fromRemote) broadcastLiveState();
-            else if (isHostViewOpen) renderHostView();
-        }
-
-        function returnToIntro(fromRemote = false) {
-            document.getElementById('audio-overlay').classList.remove('hidden');
-            hideAudioUnlockBanner();
-            isGameActive = false;
-            isGamePaused = false;
-            isGameOver = false;
-
-            const bgmAudio = document.getElementById('bgm-audio');
-            bgmAudio.pause();
-            bgmAudio.currentTime = 0;
-
-            const victoryAudio = document.getElementById('victory-audio');
-            victoryAudio.pause();
-            victoryAudio.currentTime = 0;
-            stopFireworks();
-
-            const winnerOverlay = document.getElementById('winner-overlay');
-            winnerOverlay.classList.remove('flex');
-            winnerOverlay.classList.add('hidden');
-
-            if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
-            if (questionTimerInterval) { clearInterval(questionTimerInterval); questionTimerInterval = null; }
-            isCountingDown = false;
-            const nextBtn = document.getElementById('btn-next-round');
-            if (nextBtn) nextBtn.classList.remove('timeout-btn');
-
-            initGame();
-            if (!fromRemote) broadcastLiveState();
-            else if (isHostViewOpen) renderHostView();
-        }
-
-        function confirmExitToIntro() {
-            showConfirm("Adakah anda pasti mahu keluar dan kembali ke skrin utama?", () => {
-                returnToIntro();
-            });
-        }
-
-        // --- Kemas Kini UI Skor, Status & Butang ---
-        function updatePotDisplay() {
-            document.getElementById('round-pot').innerText = pot;
-        }
-
-        function updateScores() {
-            document.getElementById('team1-score').innerText = team1Score;
-            document.getElementById('team2-score').innerText = team2Score;
-        }
-
-        function updateActiveTeamUI() {
-            const t1 = document.getElementById('team1-container');
-            const t2 = document.getElementById('team2-container');
-            if (activeTeam === 1) {
-                t1.classList.add('active-team');
-                t2.classList.remove('active-team');
-            } else {
-                t2.classList.add('active-team');
-                t1.classList.remove('active-team');
-            }
-        }
-
-        function updateStrikeUI() {
-            const t1Strikes = document.getElementById('team1-strikes');
-            const t2Strikes = document.getElementById('team2-strikes');
-            const text = Array(currentStrikes).fill('X').join(' ');
-            if (t1Strikes) t1Strikes.innerText = activeTeam === 1 ? text : '';
-            if (t2Strikes) t2Strikes.innerText = activeTeam === 2 ? text : '';
-        }
-
-        function updateMainStatusBadge() {
-            const badge = document.getElementById('main-game-status-badge');
-            if (!badge) return;
-            if (isGameOver) {
-                badge.innerText = "🔴 Tamat";
-                badge.className = "text-[10px] md:text-xs font-bold px-2 py-0.5 rounded-full bg-red-900 text-red-200 border border-red-500 uppercase tracking-wider";
-            } else if (!isGameActive) {
-                badge.innerText = "⚪ Sedia";
-                badge.className = "text-[10px] md:text-xs font-bold px-2 py-0.5 rounded-full bg-gray-700 text-gray-200 border border-gray-500 uppercase tracking-wider";
-            } else if (isGamePaused) {
-                badge.innerText = "🟡 Henti";
-                badge.className = "text-[10px] md:text-xs font-bold px-2 py-0.5 rounded-full bg-amber-900 text-amber-200 border border-amber-400 uppercase tracking-wider animate-pulse";
-            } else {
-                badge.innerText = "🟢 Berlangsung";
-                badge.className = "text-[10px] md:text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-900 text-emerald-200 border border-emerald-400 uppercase tracking-wider";
-            }
-        }
-
-        function updatePauseUI() {
-            const btn = document.getElementById('btn-pause-resume');
-            if (!btn) return;
-            if (isGamePaused) {
-                btn.innerHTML = '▶️ <span class="hidden sm:inline">Sambung</span>';
-                btn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
-                btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
-            } else {
-                btn.innerHTML = '⏸️ <span class="hidden sm:inline">Henti</span>';
-                btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
-                btn.classList.add('bg-amber-600', 'hover:bg-amber-700');
-            }
-        }
-
-        function updateBgmUI() {
-            const btn = document.getElementById('bgm-btn');
-            if (btn) {
-                if (isBgmPlaying) {
-                    btn.innerHTML = '🔊 <span class="hidden sm:inline">BGM (ON)</span>';
-                    btn.classList.remove('bg-gray-600', 'hover:bg-gray-700');
-                    btn.classList.add('bg-blue-600', 'hover:bg-blue-700');
-                } else {
-                    btn.innerHTML = '🔇 <span class="hidden sm:inline">BGM (OFF)</span>';
-                    btn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
-                    btn.classList.add('bg-gray-600', 'hover:bg-gray-700');
-                }
-            }
-            const hostBgmBtn = document.getElementById('host-bgm-btn');
-            if (hostBgmBtn) {
-                if (isBgmPlaying) {
-                    hostBgmBtn.innerHTML = '<span>🔊</span> <span>BGM (ON)</span>';
-                    hostBgmBtn.classList.remove('bg-gray-600', 'hover:bg-gray-700');
-                    hostBgmBtn.classList.add('bg-blue-600', 'hover:bg-blue-700');
-                } else {
-                    hostBgmBtn.innerHTML = '<span>🔇</span> <span>BGM (OFF)</span>';
-                    hostBgmBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
-                    hostBgmBtn.classList.add('bg-gray-600', 'hover:bg-gray-700');
+                if (hostTimer) {
+                    hostTimer.innerText = `⏱️ ${questionTimeLeft}s`;
+                    hostTimer.className = "text-yellow-300 font-bold uppercase";
                 }
             }
         }
@@ -1737,7 +1826,7 @@
             document.getElementById('winner-score-display').innerText = "Markah Keseluruhan: " + winningScore;
 
             const victoryAudio = document.getElementById('victory-audio');
-            if (customVictoryUrl !== '' || customVictoryFileUrl !== '') {
+            if (shouldPlayLocalAudio() && (customVictoryUrl !== '' || customVictoryFileUrl !== '')) {
                 victoryAudio.src = customVictoryFileUrl || customVictoryUrl;
                 victoryAudio.currentTime = 0;
                 victoryAudio.play().catch(() => {});
@@ -2147,7 +2236,7 @@
                         <li>Tekan nombor <strong>1 - 8</strong> pada papan kekunci untuk membuka kad jawapan dengan pantas.</li>
                         <li>Tekan huruf <strong>'X'</strong> pada papan kekunci untuk memaparkan <strong>STRIKE (Salah)</strong>.</li>
                         <li>Klik kotak nama kumpulan pada skrin untuk menukar giliran secara manual.</li>
-                        <li>Gunakan <strong>📱 Skrin Kawalan Hos</strong> di dalam Tetapan untuk kawalan sentuhan telefon/tablet.</li>
+                        <li>Gunakan <strong>📱 Skrin Kawalan Hos</strong> untuk kawalan sentuhan telefon/tablet.</li>
                     </ul>
                 </div>
             `;
@@ -2187,10 +2276,28 @@
         function openHostView() {
             document.getElementById('settings-modal').classList.add('hidden');
             stopPreview();
+            // Pastikan status tetapan ditutup supaya masa permainan TIDAK berhenti semasa di Skrin Hos
             isSettingsOpen = false;
             isHostViewOpen = true;
             hideAudioUnlockBanner();
             document.getElementById('host-view-modal').classList.remove('hidden');
+
+            // Bisukan audio pada peranti Hos secara automatik jika mod bisu peranti aktif (elak bergema dengan skrin utama)
+            if (isHostLocalMuted) {
+                const bgmAudio = document.getElementById('bgm-audio');
+                const victoryAudio = document.getElementById('victory-audio');
+                if (bgmAudio && !bgmAudio.paused) bgmAudio.pause();
+                if (victoryAudio && !victoryAudio.paused) victoryAudio.pause();
+            } else if (isGameActive && !isGamePaused && !isGameOver && isBgmPlaying && getActiveBgmSource() !== '') {
+                playBgmSafe();
+            }
+
+            if (isGameActive && !isGamePaused && !isGameOver && !questionTimerInterval) {
+                startQuestionTimer();
+            }
+
+            updateHostLocalMuteUI();
+            updateQTimerUI();
             renderHostView();
             startLiveSync();
         }
@@ -2338,10 +2445,8 @@
             };
             lastHandledCmdId = cmdObj.id;
 
-            // Laksanakan pada peranti ini
             executeHostCommandLocally(type, payload, false);
 
-            // Hantar ke tab pelayar lain & Firebase Cloud
             if (liveBroadcastChannel) {
                 try { liveBroadcastChannel.postMessage({ cmd: cmdObj }); } catch (e) {}
             }
@@ -2419,7 +2524,6 @@
             if (typeof s.isGamePaused === 'boolean') isGamePaused = s.isGamePaused;
             if (typeof s.isGameOver === 'boolean') isGameOver = s.isGameOver;
 
-            // Segerakkan audio BGM pada skrin papan utama
             const bgmAudio = document.getElementById('bgm-audio');
             if (!isGameActive || isGameOver || isGamePaused || !isBgmPlaying) {
                 if (bgmAudio && !bgmAudio.paused) bgmAudio.pause();
